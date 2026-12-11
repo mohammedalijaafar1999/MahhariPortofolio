@@ -7,18 +7,16 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy": "npm run build && git push origin --delete gh-pages && git subtree push --prefix dist origin gh-pages"
+    "check:pending": "node scripts/check-pending.mjs",
+    "deploy": "npm run build && npm run check:pending && gh-pages --dist dist --dotfiles"
   },
   "devDependencies": {
     "gh-pages": "^6.0.0",
-    "vite": "^5.4.0",
-    "vite-plugin-html": "^3.2.2"
+    "vite": "^5.4.0"
   },
   "dependencies": {
-    "@barba/core": "^2.9.7",
-    "feather-icons": "^4.29.1",
-    "gsap": "^3.12.2",
-    "three": "^0.156.1"
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2"
   },
   "staticFiles": {
     "staticPath": [

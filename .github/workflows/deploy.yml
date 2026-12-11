@@ -1,0 +1,57 @@
+# Builds the site and publishes it to the gh-pages branch, which GitHub Pages
+# serves as mahhari.com. Runs on every push to master, or by hand from the
+# Actions tab.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      # Content still marked data-pending (a missing link, file or text) must
+      # not reach the live site.
+      - name: Refuse to publish unfinished content
+        run: npm run check:pending
+
+      # public/CNAME is copied into dist by the build; without it GitHub Pages
+      # drops the custom domain.
+      - name: Check the custom domain file
+        run: test "$(cat dist/CNAME)" = "mahhari.com"
+
+      - name: Publish dist to gh-pages
+        run: |
+          git fetch --depth=1 origin gh-pages
+          git worktree add ../gh-pages FETCH_HEAD
+          rsync -a --delete --exclude .git dist/ ../gh-pages/
+          cd ../gh-pages
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed; gh-pages is already up to date."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Deploy ${GITHUB_SHA}"
+          git push origin HEAD:gh-pages
