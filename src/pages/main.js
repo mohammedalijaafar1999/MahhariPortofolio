@@ -1,7 +1,5 @@
-import initBarba from "../javascript/barbraTransitions";
-import initMenuLogic from "../javascript/navbar/navbar";
-import initCursorLogic from "../javascript/MouseCursor";
-
-initBarba();
-initMenuLogic();
-initCursorLogic();
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "../site/site.css";
+import "../site/site.js";
