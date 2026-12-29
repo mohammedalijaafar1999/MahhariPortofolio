@@ -1,0 +1,221 @@
+/* The game's native modal is independent of the page layout. */
+[data-hero] [data-canvas] { display: none; }
+:root[data-playing] { overflow: hidden; }
+
+dialog.pipes {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--chalk);
+  background: var(--blue);
+  font: 500 1rem/1.45 var(--mono);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pipes[open] {
+  display: grid;
+  grid-template-rows: auto minmax(8rem, 1fr) auto;
+}
+
+.pipes .hud,
+.pipes__instructions {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.8rem var(--gutter);
+}
+
+.pipes .hud {
+  padding-top: max(env(safe-area-inset-top), 0.8rem);
+  border-bottom: 1px solid var(--rule-chalk);
+}
+
+.pipes .hud__stat,
+.pipes__stats > div {
+  display: flex;
+  gap: 0.125rem 0.7rem;
+  flex-wrap: wrap;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pipes .hud__stat:first-child { margin-right: 2rem; }
+.pipes .hud__stat + .hud__stat { margin-right: auto; }
+
+.pipes .hud__label,
+.pipes__stats dt {
+  color: #d3ddff;
+  font-size: 0.875rem;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  align-self: center;
+}
+
+.pipes .hud button,
+.pipes .endcard button {
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid currentColor;
+  background: transparent;
+  font: 500 0.875rem/1.35 var(--mono);
+  color: inherit;
+  cursor: pointer;
+}
+
+.pipes .hud button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.pipes .endcard [data-retry] {
+  color: var(--ink);
+  border-color: var(--signal);
+  background: var(--signal);
+}
+
+.pipes button:enabled:hover {
+  color: var(--ink);
+  background: var(--chalk);
+  border-color: var(--chalk);
+}
+
+.pipes button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.pipes__board {
+  position: relative;
+  margin: clamp(0.5rem, 2vh, 1.5rem) clamp(0.5rem, 2vw, 1.5rem);
+  outline: none;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.pipes [data-canvas] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pipes__instructions {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.8rem);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border-top: 1px solid var(--rule-chalk);
+  font-size: 0.875rem;
+}
+
+.pipes__instructions strong { color: var(--signal); }
+.pipes .hud__help { font-weight: 400; }
+
+/* A level card doubles as a save point. Reserve scroll room on short screens. */
+.pipes .endcard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  gap: 1rem;
+  width: min(37rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1.15rem, 4vw, 2.25rem);
+  background: var(--blue);
+  border: 1.5px solid var(--chalk);
+  box-shadow: 8px 8px 0 var(--blue-deep), 0 0 0 100vmax rgba(8, 20, 92, 0.45);
+}
+
+.pipes .endcard[hidden] { display: none; }
+
+.pipes .endcard__kicker {
+  font-size: 0.875rem;
+  color: var(--signal);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pipes .endcard__title {
+  font: 800 clamp(2.2rem, 6vw, 3.75rem)/0.98 var(--display);
+  font-stretch: 68%;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.pipes .endcard__text {
+  font: 400 1.0625rem/1.5 var(--body);
+}
+
+.pipes__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  padding: 0.9rem 0;
+  border-block: 1px solid var(--rule-chalk);
+}
+
+.pipes__stats > div {
+  flex-direction: column;
+  font-size: 1.25rem;
+}
+
+.pipes__stats dt { align-self: start; }
+
+.pipes .endcard__actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.pipes .toast {
+  font-size: 0.875rem;
+  user-select: text;
+  -webkit-user-select: text;
+  overflow-wrap: anywhere;
+}
+
+.pipes .toast:empty { display: none; }
+
+@media (max-width: 46rem) {
+  .pipes .hud { font-size: 0.875rem; }
+  .pipes .hud__stat { flex-direction: column; }
+  .pipes .hud__label { align-self: start; }
+  .pipes .hud__stat:first-child { margin-right: 0.5rem; }
+  .pipes .hud__label,
+  .pipes__stats dt { font-size: 0.8125rem; letter-spacing: 0; }
+  .pipes .hud button { padding-inline: 0.7rem; }
+  .pipes__instructions { gap: 0.35rem; }
+}
+
+@media (max-width: 26rem) {
+  .pipes .hud { gap: 0.4rem; padding-inline: 0.625rem; }
+  .pipes .hud__stat:first-child { margin-right: 0.8rem; }
+  .pipes .hud button { padding-inline: 0.5rem; }
+  .pipes .endcard button { padding-inline: 0.625rem; }
+  .pipes__stats dt { font-size: 0.75rem; }
+}
+
+@media (max-width: 22rem) {
+  .pipes .hud { flex-wrap: wrap; }
+  .pipes .hud__stat { font-size: 0.8125rem; }
+  .pipes .hud__stat:first-child { margin-right: 0.3rem; }
+  .pipes .hud__label { font-size: 0.75rem; }
+  .pipes .hud button { padding-inline: 0.35rem; }
+}
+
+@media (max-height: 30rem) {
+  .pipes .hud,
+  .pipes__instructions { padding: 0.25rem 0.7rem; }
+  .pipes .endcard { gap: 0.6rem; padding-block: 0.8rem; }
+  .pipes .endcard__title { font-size: 2rem; }
+  .pipes__stats { padding-block: 0.5rem; }
+}

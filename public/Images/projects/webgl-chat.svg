@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>WebGL voice and text chat</title>
+  <style>
+.dwg-pipe path {
+  fill: none;
+  stroke: #f7f9ff;
+  stroke-width: 16;
+  stroke-linecap: butt;
+}
+
+.dwg-pipe-core path {
+  fill: none;
+  stroke: #1532b4;
+  stroke-width: 11;
+  stroke-linecap: butt;
+}
+
+.dwg-box rect {
+  fill: #193fd2;
+  stroke: #f7f9ff;
+  stroke-width: 2;
+}
+
+.dwg-box path {
+  fill: none;
+  stroke: #f7f9ff;
+  stroke-width: 2;
+}
+
+.dwg-dot circle {
+  fill: none;
+  stroke: #f7f9ff;
+  stroke-width: 1.5;
+}
+
+.dwg-text text {
+  fill: #f7f9ff;
+  font-family: monospace;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.dwg-text .dim {
+  fill: #d6e2ff;
+  font-size: 16px;
+
+  font-weight: 400;
+}
+  </style>
+  <g class="dwg-pipe">
+    <path d="M138 176 V262 Q138 284 160 284 H190" />
+    <path d="M502 176 V262 Q502 284 480 284 H450" />
+  </g>
+  <g class="dwg-pipe-core">
+    <path d="M138 176 V262 Q138 284 160 284 H190" />
+    <path d="M502 176 V262 Q502 284 480 284 H450" />
+  </g>
+  <g class="dwg-box">
+    <rect x="28" y="36" width="220" height="140" rx="6" />
+    <path d="M28 66 H248" />
+    <rect x="392" y="36" width="220" height="140" rx="6" />
+    <path d="M392 66 H612" />
+    <rect x="190" y="240" width="260" height="88" rx="6" />
+  </g>
+  <g class="dwg-dot">
+    <circle cx="45" cy="51" r="4.5" />
+    <circle cx="61" cy="51" r="4.5" />
+    <circle cx="409" cy="51" r="4.5" />
+    <circle cx="425" cy="51" r="4.5" />
+  </g>
+  <g class="dwg-text">
+    <text x="138" y="118" text-anchor="middle">Browser</text>
+    <text x="138" y="144" text-anchor="middle" class="dim">
+      Unity WebGL game
+    </text>
+    <text x="502" y="118" text-anchor="middle">Browser</text>
+    <text x="502" y="144" text-anchor="middle" class="dim">
+      Unity WebGL game
+    </text>
+    <text x="320" y="280" text-anchor="middle">Chat server</text>
+    <text x="320" y="306" text-anchor="middle" class="dim">
+      Socket.IO + Express.js
+    </text>
+    <text x="160" y="226" class="dim">voice</text>
+    <text x="480" y="226" text-anchor="end" class="dim">text</text>
+  </g>
+</svg>
