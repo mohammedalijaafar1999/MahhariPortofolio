@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 550" fill="none" stroke="#edf5ff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <title>Game controller wired to three layers of servers</title>
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <path d="M0 0v5" stroke="#bddeff" stroke-width="1.6" opacity=".76"/>
+    </pattern>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" stroke="none" fill="#badbff"/>
+    </pattern>
+    <pattern id="air" width="5" height="8" patternUnits="userSpaceOnUse">
+      <path d="M2 1.5v5" stroke-width="1.4"/>
+    </pattern>
+    <g id="tick"><path d="M-6 0H6M0 -6V6"/></g>
+    <g id="rack">
+      <path d="m-170 0 170-85 170 85v44L0 129l-170-85Z" fill="#1237ad"/>
+      <path d="M-170 0 0-85 170 0 0 85Z" fill="#2754df"/>
+      <path d="M-160 0 0-80 160 0 0 80Z" stroke-width="1" stroke="#b6d7ff"/>
+      <path d="M-170 0 0 85v44l-170-85Z" fill="#1640c6"/>
+      <path d="M0 85 170 0v44L0 129Z" fill="url(#hatch)" opacity=".65"/>
+      <path d="M-170 6 0 91 170 6M-170 38 0 123 170 38" stroke-width="1.1"/>
+      <g transform="matrix(1 .5 0 1 -170 0)">
+        <rect x="9" y="13" width="62" height="18" rx="2" fill="#1235ac"/>
+        <path d="M14 18H65M14 22H65M14 26H51" stroke-width="1"/>
+        <rect x="77" y="13" width="36" height="18" rx="2" fill="#1235ac"/>
+        <path d="M82 18h26m-26 4h26m-26 4h26" stroke-width="1"/>
+        <path d="M124 22h1m9 0h1m9 0h1m9 0h1" stroke="#ffda43" stroke-width="5"/>
+      </g>
+      <g transform="matrix(1 -.5 0 1 0 85)">
+        <rect x="14" y="11" width="70" height="22" rx="2" fill="#1438af"/>
+        <rect x="19" y="14" width="60" height="16" fill="url(#air)" stroke="none"/>
+        <path d="M143 18h13v8h-13Z" fill="#ffda43"/>
+      </g>
+    </g>
+    <path id="pad" d="M-77-49C-106-49-124-28-131 4l-12 59c-6 31 24 42 44 24l44-44C-40 49-32 49-22 38H22c10 11 18 11 33 5l44 44c20 18 50 7 44-24L131 4c-7-32-25-53-54-53Z"/>
+    <g id="key">
+      <circle cy="2.5" r="10.5" fill="#1636a6" stroke-width="1.5"/>
+      <circle r="9" fill="#ffda43" stroke="#162e92"/>
+      <path d="M-6 0q0-5 5-6" stroke="#fff4bf" stroke-width="1.3"/>
+    </g>
+    <g id="joystick">
+      <ellipse cy="6" rx="22" ry="18" fill="#1f49d1"/>
+      <ellipse cy="6" rx="18" ry="14" fill="#0e309d" stroke-width="1"/>
+      <path d="M-13 6v-13h26V6a13 9 0 1 1-26 0Z" fill="#1946cf"/>
+      <ellipse cy="-7" rx="15" ry="12" fill="#2d59e2"/>
+      <ellipse cy="-7" rx="11" ry="8.5" fill="url(#dots)" stroke-width="1"/>
+    </g>
+    <path id="wire" d="M293 104v-22q0-18 21-29l47-24q22-11 42 0l149 75q22 11 22 33v55q0 17-20 27l-120 60"/>
+    <path id="lead" d="M167 257l-68 34q-18 9-18 28v43q0 20 19 29l139 70q20 10 39 0l18-9"/>
+    <path id="pipe" d="M425 395l36 18q19 9 37 0l52-26q18-9 18-27v-35q0-16-16-24l-20-10"/>
+    <g id="sleeve">
+      <path d="M-7-12Q-13 0-7 12H7Q13 0 7-12Z" fill="#133abe" stroke-width="1.8"/>
+      <path d="M-3-12Q-9 0-3 12M4-12Q-2 0 4 12" stroke-width="1.2"/>
+    </g>
+    <g id="port">
+      <ellipse rx="15" ry="18" fill="#103399"/>
+      <ellipse rx="11" ry="14" stroke-width="1.2"/>
+    </g>
+  </defs>
+  <!-- Construction lines and registration marks -->
+  <g stroke="#b6d4ff" stroke-width="1" opacity=".7">
+    <path d="M32 205 350 46M60 422 562 171M129 504 613 262M30 316l400 200M23 153l577 289M211 52l396 198M314 14v511M144 83v375M484 84v371M78 193v231M568 194v224" stroke-dasharray="6 6"/>
+    <path d="M40 370 314 507 594 367M54 363l-12 14m267 137 12-15m269-124 10-16"/>
+    <path d="M98 109v151m-7-151h14M91 259h14M162 75l67-33 37 19m213-19 66 33"/>
+    <path d="M95 123h6m-6 12h6m-6 12h6m-6 12h6m-6 12h6m-6 12h6m-6 12h6m-6 12h6m-6 12h6m-6 12h6m-6 12h6"/>
+  </g>
+  <g stroke-width="1.5">
+    <use href="#tick" x="60" y="79"/><use href="#tick" x="583" y="53"/>
+    <use href="#tick" x="60" y="454"/><use href="#tick" x="583" y="454"/>
+    <use href="#tick" x="144" y="151"/><use href="#tick" x="484" y="150"/>
+  </g>
+  <path d="M129 398 314 306 499 398 314 490Z" fill="url(#dots)" stroke-width="1" opacity=".65"/>
+  <use href="#rack" x="314" y="342"/>
+  <use href="#rack" x="314" y="282"/>
+  <use href="#rack" x="314" y="222"/>
+  <g transform="matrix(1 .5 -1 .5 314 222)">
+    <rect x="-61" y="-61" width="122" height="122" rx="6" fill="url(#hatch)"/>
+    <rect x="-51" y="-51" width="102" height="102" rx="4" fill="#183fc4"/>
+    <rect x="-43" y="-43" width="86" height="86" rx="4" stroke-width="1.1"/>
+    <path d="M-9-17-26 0l17 17M9-17 26 0 9 17M-2 24l6-48" stroke="#ffda43" stroke-width="5"/>
+    <g stroke-width="1.2"><path id="pins" d="M-42 61v12m12-12v12m12-12v12m12-12v12m12-12v12m12-12v12m12-12v12m12-12v12"/>
+      <use href="#pins" transform="rotate(90)"/><use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/>
+    </g>
+  </g>
+  <!-- Leads, locking rings and ports -->
+  <use href="#port" x="434" y="269"/><use href="#port" x="167" y="255"/><use href="#port" x="425" y="395"/>
+  <g stroke-width="18"><use href="#wire"/><use href="#lead"/><use href="#pipe"/></g>
+  <g stroke="#1235a8" stroke-width="15"><use href="#wire"/><use href="#lead"/><use href="#pipe"/></g>
+  <g stroke="#ffda43" stroke-width="12"><use href="#wire"/><use href="#lead"/></g>
+  <g stroke="#fff7c7" stroke-width="2" transform="translate(-1 -3)"><use href="#wire"/><use href="#lead"/></g>
+  <g stroke="#fff" stroke-width="1.4" opacity=".85" transform="translate(-2 -3)"><use href="#pipe"/></g>
+  <use href="#sleeve" transform="translate(460 58) rotate(26.565)"/>
+  <use href="#sleeve" transform="translate(574 169) rotate(90)"/>
+  <use href="#sleeve" transform="translate(466 263) rotate(-26.565)"/>
+  <use href="#sleeve" transform="translate(134 273) rotate(-26.565)"/>
+  <use href="#sleeve" transform="translate(81 344) rotate(90)"/>
+  <use href="#sleeve" transform="translate(155 419) rotate(26.565)"/>
+  <use href="#sleeve" transform="translate(568 345) rotate(90)"/>
+  <use href="#sleeve" transform="translate(542 296) rotate(26.565)"/>
+  <circle cx="530" cy="290" r="10" fill="#ffda43" stroke="#1437ae"/>
+  <!-- Floating controller with extruded shell -->
+  <g transform="translate(295 119) rotate(-15) scale(.94 .85)">
+    <path d="M-110-34v-14q0-11 12-11h41q9 0 9 9v15m96 0v-15q0-9 9-9h41q12 0 12 11v14" fill="#102ea2"/>
+    <use href="#pad" y="18" stroke-width="3" fill="#1335a6"/>
+    <use href="#pad" y="17" fill="url(#hatch)"/>
+    <path d="M-143 63v19M143 63v19M-70 42H70v14H-70Z" fill="#1234a4"/>
+    <use href="#pad" stroke-width="2.5" fill="#2351dc"/>
+    <use href="#pad" transform="translate(0 1) scale(.955 .91)" stroke-width="1.1"/>
+    <path d="M-118 1a38 38 0 0 1 76 0m84 0a38 38 0 0 1 76 0M-118 31l-12 38M118 31l12 38" stroke-width="1.2"/>
+    <path id="dpad" d="M-89-23h18v16h16v18h-16v16h-18V11h-16V-7h16Z" fill="#0c2b92" transform="translate(0 3)"/>
+    <use href="#dpad" transform="translate(0 -5)"/>
+    <path d="M-80-17v4m0 26v4m-18-17h4m28 0h4" stroke-width="2"/>
+    <use href="#key" x="80" y="-19"/><use href="#key" x="100" y="0"/>
+    <use href="#key" x="60" y="0"/><use href="#key" x="80" y="19"/>
+    <use href="#joystick" x="-36" y="26"/><use href="#joystick" x="36" y="26"/>
+    <rect x="-23" y="-29" width="46" height="17" rx="3" fill="url(#hatch)"/>
+    <path d="M-17 0h9M8 0h9" stroke-width="4"/>
+  </g>
+</svg>

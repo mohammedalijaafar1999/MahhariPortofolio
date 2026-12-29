@@ -1,739 +1,403 @@
-// The hero drawing. On its own it lays pipes around the text, in the manner of
-// the old Windows pipes screensaver. Press "Play the pipes" and it becomes a
-// game: steer one pipe, collect commits, and pass six stages without crashing.
-
-const DIRS = [
-  { x: 1, y: 0 },
-  { x: 0, y: 1 },
-  { x: -1, y: 0 },
-  { x: 0, y: -1 },
+// Every four commits unlock a career milestone and create a rollback point.
+const STAGES = [
+  ["Source", "Bahrain Polytechnic", "I studied programming at Bahrain Polytechnic and earned my IT degree in 2022."],
+  ["Prototype", "E3Gamez.com", "I built a PC parts shop and connected it to a parcel delivery service in Bahrain."],
+  ["Validate", "Arab Insurance Group", "During my internship, I learned how insurance works so I could help extend the ARIMA software."],
+  ["Build", "Golden Eagle Technologies", "I led Unity projects for international clients and built a voice and text chat asset for WebGL."],
+  ["Integrate", "Mazad", "I maintained the app and website, working on the backend and infrastructure to keep both fast under load."],
+  ["Deploy", "Successfully deployed Mohammed to production.", "At Gulf Air Group, I work on CI/CD standards, website migrations and AWS resilience."],
 ];
-
-// The same six stages as the Experience section.
-const STAGES = ["source", "prototype", "validate", "build", "integrate", "deploy"];
-const COMMITS_PER_STAGE = 4;
-
-const COLOR = {
-  chalk: "#eef2ff",
-  mid: "#b4c1f7",
-  dim: "#7f95f0",
-  signal: "#ffd23f",
-  core: "#1532b4",
-  ghost: "#5672ea",
-  red: "#ff5d47",
-};
-
-const AUTO_STEP_MS = 62;
-const AUTO_FILL = 0.3;
-
-const rand = (n) => Math.floor(Math.random() * n);
-const pick = (list) => list[rand(list.length)];
+const PER_STAGE = 4;
+const TOTAL = STAGES.length * PER_STAGE;
+const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+const KEYS = new Map([
+  ["ArrowRight", 0], ["ArrowDown", 1], ["ArrowLeft", 2], ["ArrowUp", 3],
+  ["d", 0], ["s", 1], ["a", 2], ["w", 3],
+]);
+const pick = list => list[Math.floor(Math.random() * list.length)];
+const next = ({ x, y }, dir) => ({ x: x + DIRS[dir][0], y: y + DIRS[dir][1] });
+const same = (a, b) => a.x === b.x && a.y === b.y;
 
 export function initPipes(hero) {
-  const canvas = hero.querySelector("[data-canvas]");
+  const find = key => hero.querySelector(`[data-${key}]`);
+  const canvas = find("canvas");
   const ctx = canvas.getContext("2d");
-  const content = hero.querySelector("[data-hero-content]");
-  const playButton = hero.querySelector("[data-play]");
-  const hud = hero.querySelector("[data-hud]");
-  const hudStage = hero.querySelector("[data-hud-stage]");
-  const hudCommits = hero.querySelector("[data-hud-commits]");
-  const hudHelp = hero.querySelector("[data-hud-help]");
-  const toast = hero.querySelector("[data-toast]");
-  const endcard = hero.querySelector("[data-endcard]");
-  const endKicker = hero.querySelector("[data-end-kicker]");
-  const endTitle = hero.querySelector("[data-end-title]");
-  const endText = hero.querySelector("[data-end-text]");
-  const retryButton = hero.querySelector("[data-retry]");
-  const root = document.documentElement;
+  const play = find("play");
+  const hud = find("hud");
+  const stage = find("hud-stage");
+  const commits = find("hud-commits");
+  const help = find("hud-help");
+  const toast = find("toast");
+  const card = find("endcard");
+  const kicker = find("end-kicker");
+  const title = find("end-title");
+  const text = find("end-text");
+  const retry = find("retry");
 
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const coarse = matchMedia("(pointer: coarse)").matches;
+  // A modal keeps keyboard focus in the game and restores the previous scroll
+  // position and focus on exit, even when the player launches it on mobile.
+  const dialog = document.createElement("dialog");
+  dialog.className = "pipes";
+  dialog.setAttribute("aria-label", "Play the pipes");
+  const board = document.createElement("div");
+  board.className = "pipes__board";
+  board.tabIndex = -1;
+  board.setAttribute("role", "group");
+  board.setAttribute("aria-label", "Collect four yellow diamonds per stage. Avoid the walls and your pipe.");
+  board.append(canvas);
+  const pause = document.createElement("button");
+  pause.type = "button";
+  pause.textContent = "Pause";
+  hud.querySelector("[data-exit]").before(pause);
+  const instructions = document.createElement("div");
+  instructions.className = "pipes__instructions";
+  instructions.innerHTML = '<p><strong>Steer the circle to 4 diamonds.</strong> Avoid the walls and your pipe.</p>';
+  instructions.append(help);
+  const stats = document.createElement("dl");
+  stats.className = "pipes__stats";
+  stats.innerHTML = "<div><dt>Commits</dt><dd></dd></div><div><dt>Rollbacks</dt><dd></dd></div><div><dt>Play time</dt><dd></dd></div>";
+  text.after(stats);
+  const share = document.createElement("button");
+  share.className = "btn";
+  share.type = "button";
+  retry.after(share);
+  card.append(toast);
+  title.id = "pipes-title";
+  text.id = "pipes-description";
+  retry.setAttribute("aria-describedby", "pipes-title pipes-description");
+  card.setAttribute("aria-labelledby", title.id);
+  card.setAttribute("role", "group");
+  commits.setAttribute("aria-live", "polite");
+  dialog.append(hud, board, instructions, card);
+  document.body.append(dialog);
+  hud.hidden = false;
 
-  let w = 0;
-  let h = 0;
-  let dpr = 1;
-  let cell = 34;
-  let cols = 0;
-  let rows = 0;
-  let ox = 0;
-  let oy = 0;
-  let grid = new Uint8Array(0);
-  let freeTotal = 1;
-  let used = 0;
+  let mode = "closed"; // ready | play | paused | failed | passed | won | closed
+  let level, collected, rollbacks, elapsed, stepMs;
+  let cols, rows, cell, ox, oy, width, height, dpr;
+  let path, target, dir, turns, frame, last, acc, swipe;
 
-  let mode = "auto"; // auto | ready | play | over
-  let pipes = [];
-  let live = [];
-  let autoState = "run"; // run | hold | fade
-  let autoTimer = 0;
-  let acc = 0;
-  let game = null;
-
-  let visible = true;
-  let frame = 0;
-  let last = 0;
-  let clock = 0;
-  let toastTimer = 0;
-
-  // ---------- Grid ----------
-
-  const index = (x, y) => y * cols + x;
-  const inside = (x, y) => x >= 0 && y >= 0 && x < cols && y < rows;
-  const isFree = (x, y) => inside(x, y) && grid[index(x, y)] === 0;
-
-  function occupy(x, y) {
-    grid[index(x, y)] = 2;
-    used += 1;
-  }
-
-  function measure() {
-    const rect = hero.getBoundingClientRect();
-    w = rect.width;
-    h = rect.height;
+  function refresh() {
+    if (!dialog.open || !path) return;
+    const rect = board.getBoundingClientRect();
+    width = rect.width;
+    height = rect.height;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.max(1, Math.round(w * dpr));
-    canvas.height = Math.max(1, Math.round(h * dpr));
-    cell = w < 520 ? 26 : w < 1000 ? 30 : w < 1900 ? 34 : 40;
-    cols = Math.max(1, Math.floor(w / cell));
-    rows = Math.max(1, Math.floor(h / cell));
-    ox = Math.round((w - cols * cell) / 2);
-    oy = Math.round((h - rows * cell) / 2);
-    hero.style.setProperty("--cell", `${cell}px`);
-    hero.style.setProperty("--ox", `${ox}px`);
-    hero.style.setProperty("--oy", `${oy}px`);
-    grid = new Uint8Array(cols * rows);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    // Keep the logical board unchanged during rotation, even mid-turn.
+    cell = Math.min((width - 4) / cols, (height - 4) / rows);
+    ox = (width - cell * cols) / 2;
+    oy = (height - cell * rows) / 2;
+    draw();
   }
 
-  // Mark the cells under a rectangle (in hero coordinates) as closed to pipes.
-  function block(left, top, right, bottom) {
-    const pad = cell * 0.3;
-    const x0 = Math.max(0, Math.floor((left - pad - ox) / cell));
-    const x1 = Math.min(cols - 1, Math.floor((right + pad - ox) / cell));
-    const y0 = Math.max(0, Math.floor((top - pad - oy) / cell));
-    const y1 = Math.min(rows - 1, Math.floor((bottom + pad - oy) / cell));
-    for (let y = y0; y <= y1; y += 1) {
-      for (let x = x0; x <= x1; x += 1) grid[index(x, y)] = 1;
-    }
-  }
-
-  function markBlocks() {
-    grid.fill(0);
-    used = 0;
-    const base = hero.getBoundingClientRect();
-    const strip = (el) => {
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      if (r.height) block(0, 0, w, r.height);
-    };
-
-    if (mode === "auto") {
-      strip(document.querySelector("[data-bar]"));
-      hero.querySelectorAll("[data-block]").forEach((el) => {
-        const title = el.dataset.block === "title";
-        for (const r of el.getClientRects()) {
-          if (!r.width || !r.height) continue;
-          // Inline boxes are taller than the capitals they hold.
-          const trimTop = title ? r.height * 0.12 : 0;
-          const trimBottom = title ? r.height * 0.16 : 0;
-          block(
-            r.left - base.left,
-            r.top - base.top + trimTop,
-            r.right - base.left,
-            r.bottom - base.top - trimBottom,
-          );
-        }
-      });
-    } else {
-      strip(hud);
-    }
-
-    let free = 0;
-    for (let i = 0; i < grid.length; i += 1) if (grid[i] === 0) free += 1;
-    freeTotal = Math.max(1, free);
-  }
-
-  // ---------- Screensaver ----------
-
-  function pipeColor() {
-    const roll = Math.random();
-    if (roll < 0.14) return COLOR.signal;
-    if (roll < 0.5) return COLOR.chalk;
-    if (roll < 0.8) return COLOR.mid;
-    return COLOR.dim;
-  }
-
-  function spawn() {
-    for (let tries = 0; tries < 80; tries += 1) {
-      const x = rand(cols);
-      const y = rand(rows);
-      if (!isFree(x, y)) continue;
-      const open = [0, 1, 2, 3].filter((d) => isFree(x + DIRS[d].x, y + DIRS[d].y));
-      if (!open.length) continue;
-      const pipe = {
-        pts: [{ x, y }],
-        dir: pick(open),
-        next: null,
-        max: 10 + rand(36),
-        color: pipeColor(),
-        sinceTurn: 0,
-        done: false,
-        first: true,
-      };
-      occupy(x, y);
-      plan(pipe);
-      pipes.push(pipe);
-      return pipe;
-    }
-    return null;
-  }
-
-  // Choose the cell a pipe moves into next, or finish the pipe.
-  function plan(pipe) {
-    const head = pipe.pts[pipe.pts.length - 1];
-    const can = (d) => isFree(head.x + DIRS[d].x, head.y + DIRS[d].y);
-    let dir = -1;
-
-    if (pipe.pts.length < pipe.max) {
-      if (pipe.first) {
-        pipe.first = false;
-        dir = pipe.dir;
-      } else {
-        const turns = [(pipe.dir + 1) % 4, (pipe.dir + 3) % 4].filter(can);
-        const wantsTurn = pipe.sinceTurn >= 2 && Math.random() < 0.28;
-        if (can(pipe.dir) && !(wantsTurn && turns.length)) dir = pipe.dir;
-        else if (turns.length) dir = pick(turns);
-      }
-    }
-
-    if (dir < 0) {
-      pipe.next = null;
-      pipe.done = true;
-      return;
-    }
-    pipe.sinceTurn = dir === pipe.dir ? pipe.sinceTurn + 1 : 0;
-    pipe.dir = dir;
-    pipe.next = { x: head.x + DIRS[dir].x, y: head.y + DIRS[dir].y };
-    occupy(pipe.next.x, pipe.next.y);
-  }
-
-  function stepAuto() {
-    for (const pipe of live) {
-      if (pipe.next) {
-        pipe.pts.push(pipe.next);
-        plan(pipe);
-      }
-    }
-    live = live.filter((pipe) => !pipe.done);
-
-    const wanted = cols * rows > 700 ? 2 : 1;
-    while (live.length < wanted) {
-      const full = used / freeTotal > AUTO_FILL;
-      const pipe = full ? null : spawn();
-      if (!pipe) {
-        if (!live.length) {
-          autoState = "hold";
-          autoTimer = 2200;
-        }
-        break;
-      }
-      live.push(pipe);
-    }
-  }
-
-  function resetAuto(prefill) {
-    markBlocks();
-    pipes = [];
-    live = [];
+  function ready() {
+    mode = "ready";
+    hud.inert = false;
+    pause.disabled = true;
+    card.hidden = true;
+    collected = 0;
     acc = 0;
-    autoState = "run";
-    // Start part-drawn so the first frame is never an empty sheet. With
-    // reduced motion the drawing is finished at once and then left alone.
-    const target = still ? AUTO_FILL : prefill ? 0.14 : 0;
-    let guard = 0;
-    while (autoState === "run" && used / freeTotal < target && guard < 4000) {
-      stepAuto();
-      guard += 1;
-    }
-    if (still) {
-      while (live.length && guard < 6000) {
-        stepAuto();
-        guard += 1;
-      }
-    }
-  }
-
-  // ---------- Game ----------
-
-  function setHud() {
-    hudStage.textContent = `${game.stage + 1} of ${STAGES.length} · ${STAGES[game.stage]}`;
-    hudCommits.textContent = `${game.commits} of ${COMMITS_PER_STAGE}`;
-  }
-
-  function say(text) {
-    toast.textContent = text;
-    toast.classList.add("is-on");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("is-on"), 1700);
-  }
-
-  function placeCommit() {
-    const head = game.pipe.pts[game.pipe.pts.length - 1];
-    let best = null;
-    for (let tries = 0; tries < 200; tries += 1) {
-      const x = 1 + rand(Math.max(1, cols - 2));
-      const y = 1 + rand(Math.max(1, rows - 2));
-      if (!isFree(x, y)) continue;
-      best = { x, y };
-      if (Math.abs(x - head.x) + Math.abs(y - head.y) >= 5) break;
-    }
-    // On a nearly full sheet, take any cell that is still open.
-    for (let i = 0; !best && i < grid.length; i += 1) {
-      if (grid[i] === 0) best = { x: i % cols, y: Math.floor(i / cols) };
-    }
-    game.commit = best;
+    turns = [];
+    dir = 0;
+    stepMs = 215 - 14 * level;
+    stage.textContent = `${level + 1}/${STAGES.length} · ${STAGES[level][0]}`;
+    commits.textContent = `0/${PER_STAGE}`;
+    help.textContent = "Start with arrow keys, WASD, a swipe or a tap.";
+    const { width: w, height: h } = board.getBoundingClientRect();
+    const pitch = Math.max(w / 26, h / 22, Math.min(w, h) / 15);
+    cols = Math.max(10, Math.round(w / pitch));
+    rows = Math.max(8, Math.round(h / pitch));
+    const y = Math.floor(rows / 2);
+    path = [{ x: Math.floor(cols / 4), y }];
+    target = { x: Math.floor(cols * 0.65), y };
+    refresh();
+    board.focus({ preventScroll: true });
   }
 
   function newRun() {
-    markBlocks();
-    pipes = [];
-    live = [];
-    acc = 0;
-    clock = 0;
-    let y = Math.floor(rows / 2);
-    while (y < rows - 1 && !isFree(2, y)) y += 1;
-    const start = { x: Math.min(2, cols - 1), y };
-    const pipe = { pts: [start], next: null, color: COLOR.chalk, player: true };
-    occupy(start.x, start.y);
-    pipes.push(pipe);
-    game = {
-      pipe,
-      dir: 0,
-      queue: [],
-      stage: 0,
-      commits: 0,
-      total: 0,
-      commit: null,
-      doomed: false,
-      crashed: false,
-      stepMs: 150,
-    };
-    placeCommit();
-    setHud();
-    hudHelp.textContent = coarse
-      ? "Swipe to start and to steer."
-      : "Press an arrow key to start. Arrow keys or WASD steer, Esc leaves.";
-    endcard.hidden = true;
-    toast.classList.remove("is-on");
-    mode = "ready";
+    elapsed = rollbacks = level = 0;
+    ready();
   }
 
-  function startGame() {
-    if (mode !== "auto") return;
-    mode = "ready";
-    canvas.classList.remove("is-fading");
-    hero.classList.add("is-playing");
-    root.dataset.playing = "";
-    content.inert = true;
-    hud.hidden = false;
-    // Play on exactly one screen, whatever the hero's own height is.
-    hero.style.height = "100svh";
-    hero.style.minHeight = "0";
-    window.scrollTo({ top: 0, behavior: "instant" });
-    measure();
-    newRun();
-    hero.setAttribute("tabindex", "-1");
-    hero.focus({ preventScroll: true });
-    wake();
+  function showCard(result, label, heading, copy, action) {
+    mode = result;
+    cancelAnimationFrame(frame);
+    card.dataset.result = result;
+    kicker.textContent = label;
+    title.textContent = heading;
+    text.textContent = copy;
+    retry.textContent = action;
+    const seconds = Math.floor(elapsed / 1000);
+    const values = [
+      `${level * PER_STAGE + collected}/${TOTAL}`,
+      rollbacks,
+      `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`,
+    ];
+    stats.querySelectorAll("dd").forEach((dd, i) => (dd.textContent = values[i]));
+    share.hidden = mode === "paused";
+    share.textContent = navigator.share ? "Share score" : "Copy score";
+    toast.textContent = "";
+    hud.inert = true;
+    card.hidden = false;
+    card.scrollTop = 0;
+    retry.focus({ preventScroll: true });
   }
 
-  function exitGame(restoreFocus = true) {
-    if (mode === "auto") return;
-    mode = "auto";
-    game = null;
-    hero.classList.remove("is-playing");
-    delete root.dataset.playing;
-    content.inert = false;
-    hud.hidden = true;
-    endcard.hidden = true;
-    toast.classList.remove("is-on");
-    hero.style.height = "";
-    hero.style.minHeight = "";
-    measure();
-    resetAuto(true);
-    if (restoreFocus) playButton.focus({ preventScroll: true });
-    if (still) draw(1);
-    wake();
+  function pauseGame() {
+    if (mode !== "play") return;
+    showCard("paused", stage.textContent, "Paused", "Your pipe will continue from here when you resume.", "Resume");
   }
 
-  function finish(won) {
-    mode = "over";
-    const stage = Math.min(game.stage, STAGES.length - 1);
-    const commits = `${game.total} ${game.total === 1 ? "commit" : "commits"}`;
-    endcard.dataset.result = won ? "passed" : "failed";
-    if (won) {
-      endKicker.textContent = "All six stages passed";
-      endTitle.textContent = "Shipped";
-      endText.textContent = `${commits} delivered without a failed run. The same six stages are my experience, further down the page.`;
-    } else {
-      endKicker.textContent = "Run failed";
-      endTitle.textContent = "Pipeline failed";
-      endText.textContent = `Stopped at stage ${stage + 1} of ${STAGES.length}, ${STAGES[stage]}, with ${commits} delivered.`;
-    }
-    endcard.hidden = false;
-    retryButton.focus({ preventScroll: true });
-  }
-
-  function passStage() {
-    const done = game.pipe;
-    const head = done.pts[done.pts.length - 1];
-    // The finished stage stays on the sheet as a faint line you can cross.
-    done.ghost = true;
-    for (const p of done.pts) grid[index(p.x, p.y)] = 0;
-    say(`${STAGES[game.stage]} passed`);
-    game.stage += 1;
-    game.commits = 0;
-    if (game.stage >= STAGES.length) {
-      game.commit = null;
-      hudCommits.textContent = `${COMMITS_PER_STAGE} of ${COMMITS_PER_STAGE}`;
-      finish(true);
-      return;
-    }
-    const pipe = { pts: [{ ...head }], next: null, color: COLOR.chalk, player: true };
-    grid[index(head.x, head.y)] = 2;
-    pipes.push(pipe);
-    game.pipe = pipe;
-    game.stepMs = 150 - game.stage * 12;
-    placeCommit();
-    setHud();
-  }
-
-  // Decide where the player's pipe goes next. A blocked cell means a crash,
-  // shown a moment later when the head has visibly run into it.
-  function planPlayer() {
-    while (game.queue.length) {
-      const dir = game.queue.shift();
-      if (dir !== (game.dir + 2) % 4 || game.pipe.pts.length === 1) {
-        game.dir = dir;
-        break;
-      }
-    }
-    const head = game.pipe.pts[game.pipe.pts.length - 1];
-    const next = { x: head.x + DIRS[game.dir].x, y: head.y + DIRS[game.dir].y };
-    game.pipe.next = next;
-    game.doomed = !isFree(next.x, next.y);
-    if (!game.doomed) grid[index(next.x, next.y)] = 2;
-  }
-
-  function stepGame() {
-    const pipe = game.pipe;
-    pipe.pts.push(pipe.next);
-    const head = pipe.next;
-    pipe.next = null;
-    if (game.commit && head.x === game.commit.x && head.y === game.commit.y) {
-      game.commits += 1;
-      game.total += 1;
-      if (game.commits >= COMMITS_PER_STAGE) {
-        passStage();
-        if (mode !== "play") return;
-      } else {
-        placeCommit();
-        setHud();
-      }
-    }
-    planPlayer();
-  }
-
-  function steer(dir) {
-    if (mode === "ready") {
-      const head = game.pipe.pts[0];
-      if (!isFree(head.x + DIRS[dir].x, head.y + DIRS[dir].y)) return;
-      game.dir = dir;
-      mode = "play";
-      hudHelp.textContent = coarse
-        ? "Swipe to steer."
-        : "Arrow keys or WASD to steer. Esc to leave.";
-      planPlayer();
-      return;
-    }
-    if (mode === "play" && game.queue.length < 2) game.queue.push(dir);
-  }
-
-  // ---------- Drawing ----------
-
-  const px = (p) => ({ x: ox + (p.x + 0.5) * cell, y: oy + (p.y + 0.5) * cell });
-
-  function trace(pts) {
-    const radius = cell * 0.5;
-    ctx.beginPath();
-    ctx.moveTo(pts[0].x, pts[0].y);
-    for (let i = 1; i < pts.length - 1; i += 1) {
-      const a = pts[i - 1];
-      const b = pts[i];
-      const c = pts[i + 1];
-      const straight =
-        (Math.abs(a.x - b.x) < 0.01 && Math.abs(b.x - c.x) < 0.01) ||
-        (Math.abs(a.y - b.y) < 0.01 && Math.abs(b.y - c.y) < 0.01);
-      if (straight) {
-        ctx.lineTo(b.x, b.y);
-      } else {
-        const reach = Math.abs(c.x - b.x) + Math.abs(c.y - b.y);
-        ctx.arcTo(b.x, b.y, c.x, c.y, Math.min(radius, reach));
-      }
-    }
-    const end = pts[pts.length - 1];
-    ctx.lineTo(end.x, end.y);
-  }
-
-  function ball(point, color, radius) {
-    ctx.beginPath();
-    ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
-    ctx.fillStyle = COLOR.core;
-    ctx.fill();
-    ctx.lineWidth = Math.max(1.5, cell * 0.055);
-    ctx.strokeStyle = color;
-    ctx.stroke();
-  }
-
-  function drawPipe(pipe, f) {
-    const pts = pipe.pts.map(px);
-    if (pipe.next) {
-      const a = pts[pts.length - 1];
-      const b = px(pipe.next);
-      pts.push({ x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f });
-    }
-    const width = cell * 0.44;
-    const line = Math.max(1.5, cell * 0.055);
-
-    if (pipe.ghost) {
-      if (pts.length < 2) return;
-      trace(pts);
-      ctx.lineWidth = line;
-      ctx.strokeStyle = COLOR.ghost;
-      ctx.stroke();
-      return;
-    }
-
-    if (pts.length > 1) {
-      trace(pts);
-      ctx.lineWidth = width;
-      ctx.strokeStyle = pipe.color;
-      ctx.stroke();
-      ctx.lineWidth = width - line * 2;
-      ctx.strokeStyle = COLOR.core;
-      ctx.stroke();
-    }
-
-    ball(pts[0], pipe.color, cell * 0.33);
-    if (pipe.player) return;
-    if (pipe.done) ball(pts[pts.length - 1], pipe.color, cell * 0.33);
-    else if (pts.length > 1) {
-      // The moving end of a pipe that is still being laid.
-      const end = pts[pts.length - 1];
-      ctx.beginPath();
-      ctx.arc(end.x, end.y, width * 0.5, 0, Math.PI * 2);
-      ctx.fillStyle = pipe.color;
-      ctx.fill();
-    }
-  }
-
-  function drawGame(f) {
-    if (game.commit) {
-      const c = px(game.commit);
-      const size = cell * (0.27 + 0.04 * Math.sin(clock / 180));
-      ctx.save();
-      ctx.translate(c.x, c.y);
-      ctx.rotate(Math.PI / 4);
-      ctx.fillStyle = COLOR.signal;
-      ctx.fillRect(-size, -size, size * 2, size * 2);
-      ctx.restore();
-    }
-    const pipe = game.pipe;
-    let head = px(pipe.pts[pipe.pts.length - 1]);
-    if (pipe.next) {
-      const b = px(pipe.next);
-      head = { x: head.x + (b.x - head.x) * f, y: head.y + (b.y - head.y) * f };
-    }
-    const pulse = mode === "ready" ? 0.06 * Math.sin(clock / 160) : 0;
-    ctx.beginPath();
-    ctx.arc(head.x, head.y, cell * (0.3 + pulse), 0, Math.PI * 2);
-    ctx.fillStyle = game.crashed ? COLOR.red : COLOR.signal;
-    ctx.fill();
-  }
-
-  function draw(f) {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    for (const pipe of pipes) if (pipe.ghost) drawPipe(pipe, 1);
-    for (const pipe of pipes) if (!pipe.ghost) drawPipe(pipe, pipe.next ? f : 1);
-    if (game) drawGame(f);
-  }
-
-  // ---------- Loop ----------
-
-  function tick(now) {
-    frame = 0;
-    const dt = Math.min(100, now - (last || now));
-    last = now;
-    clock += dt;
-    let f = 1;
-
-    if (mode === "auto") {
-      if (autoState === "run") {
-        acc += dt;
-        while (acc >= AUTO_STEP_MS && autoState === "run") {
-          acc -= AUTO_STEP_MS;
-          stepAuto();
-        }
-        f = Math.min(1, acc / AUTO_STEP_MS);
-      } else {
-        autoTimer -= dt;
-        if (autoTimer <= 0 && autoState === "hold") {
-          autoState = "fade";
-          autoTimer = 750;
-          canvas.classList.add("is-fading");
-        } else if (autoTimer <= 0) {
-          resetAuto(false);
-          canvas.classList.remove("is-fading");
-        }
-      }
-    } else if (mode === "play") {
-      acc += dt;
-      if (game.doomed) {
-        f = Math.min(0.42, acc / game.stepMs);
-        if (f >= 0.42) {
-          game.crashed = true;
-          game.pipe.next = null;
-          finish(false);
-          f = 1;
-        }
-      } else {
-        while (acc >= game.stepMs && mode === "play" && !game.doomed) {
-          acc -= game.stepMs;
-          stepGame();
-        }
-        f = mode === "play" ? Math.min(1, acc / game.stepMs) : 1;
-        if (game.doomed) f = Math.min(0.42, f);
-      }
-    }
-
-    draw(f);
-    if (shouldRun()) frame = requestAnimationFrame(tick);
-  }
-
-  const shouldRun = () =>
-    visible && !document.hidden && !(still && mode === "auto");
-
-  // Start the loop again after a pause. Clearing `last` makes the first
-  // frame count as no time passed.
-  function wake() {
-    if (frame || !shouldRun()) return;
-    last = 0;
+  function resume() {
+    mode = "play";
+    card.hidden = true;
+    hud.inert = false;
+    help.textContent = "Steer with arrows, WASD, swipes or taps. Esc exits.";
+    pause.disabled = false;
+    board.focus({ preventScroll: true });
+    last = performance.now();
     frame = requestAnimationFrame(tick);
   }
 
-  function refresh() {
-    if (mode === "auto") {
-      measure();
-      resetAuto(true);
-      draw(1);
-    } else {
-      measure();
-      newRun();
-      draw(1);
+  retry.addEventListener("click", () => {
+    if (mode === "paused") return resume();
+    if (mode === "won") return newRun();
+    if (mode === "passed") level += 1;
+    if (mode === "failed") rollbacks += 1;
+    ready();
+  });
+
+  share.addEventListener("click", async () => {
+    const count = level * PER_STAGE + collected;
+    const score = `I delivered ${count}/${TOTAL} commits in Play the pipes with ${rollbacks} rollback${rollbacks === 1 ? "" : "s"}! https://mahhari.com/`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "Play the pipes", text: score });
+        return;
+      }
+      await navigator.clipboard.writeText(score);
+      toast.textContent = "Score copied.";
+    } catch (error) {
+      if (error.name !== "AbortError") toast.textContent = score;
     }
-    wake();
+  });
+
+  // Only target cells reachable from the pipe head. A loop can otherwise
+  // isolate a free cell on the other side of an impassable stretch of pipe.
+  function placeCommit() {
+    const id = p => p.y * cols + p.x;
+    const seen = new Set(path.map(id));
+    const head = path.at(-1);
+    const open = [head];
+    const preferred = [];
+    for (const point of open) {
+      for (let d = 0; d < 4; d++) {
+        const p = next(point, d);
+        if (!inside(p) || seen.has(id(p))) continue;
+        seen.add(id(p));
+        open.push(p);
+        const distance = Math.abs(head.x - p.x) + Math.abs(head.y - p.y);
+        if (distance >= 4 && distance <= 12 &&
+            p.x >= 2 && p.x < cols - 2 && p.y >= 2 && p.y < rows - 2) {
+          preferred.push(p);
+        }
+      }
+    }
+    return preferred.length ? pick(preferred) : pick(open.slice(1));
   }
 
-  // ---------- Input ----------
+  const inside = p => p.x >= 0 && p.y >= 0 && p.x < cols && p.y < rows;
 
-  const KEYS = {
-    ArrowRight: 0,
-    ArrowDown: 1,
-    ArrowLeft: 2,
-    ArrowUp: 3,
-    d: 0,
-    s: 1,
-    a: 2,
-    w: 3,
-  };
+  function fail(reason) {
+    showCard("failed", `Stage ${level + 1} · ${STAGES[level][0]}`, "Pipeline failed",
+      `${reason} Roll back to the start of this stage.${level ? " Completed stages are safe." : ""}`,
+      "Roll back");
+  }
 
-  window.addEventListener("keydown", (event) => {
-    if (mode === "auto" || event.metaKey || event.ctrlKey || event.altKey) return;
-    if (event.key === "Escape") {
-      event.preventDefault();
-      exitGame();
-      return;
+  function step() {
+    const point = next(path.at(-1), dir);
+    if (!inside(point)) return fail("You hit the wall.");
+    if (path.some(p => same(p, point))) return fail("You crossed your pipe.");
+    path.push(point);
+    if (same(point, target)) {
+      collected++;
+      commits.textContent = `${collected}/${PER_STAGE}`;
+      if (collected === PER_STAGE) {
+        target = null;
+        const won = level === STAGES.length - 1;
+        const [name, milestone, copy] = STAGES[level];
+        showCard(won ? "won" : "passed", `Stage ${level + 1} passed · ${name}`,
+          milestone, copy, won ? "Play again" : `Start stage ${level + 2}`);
+        return;
+      }
+      target = placeCommit();
+      if (!target) return fail("Your pipe is boxed in.");
     }
+    // The head is already moving between cells. Turn at the next grid point.
+    if (turns.length) dir = turns.shift();
+  }
+
+  function steer(direction) {
+    if (mode === "ready") {
+      dir = direction;
+      resume();
+    } else if (mode === "play" && turns.length < 2) {
+      const previous = turns.at(-1) ?? dir;
+      // Buffer rapid corner turns, but never reverse into the last cell.
+      if (direction % 2 !== previous % 2) turns.push(direction);
+    }
+  }
+
+  function tick(now) {
+    if (mode !== "play") return;
+    const dt = Math.max(0, Math.min(100, now - last));
+    last = now;
+    elapsed += dt;
+    acc += dt;
+    if (acc >= stepMs) {
+      acc -= stepMs;
+      step();
+    }
+    draw();
+    if (mode === "play") frame = requestAnimationFrame(tick);
+  }
+
+  // Render the pipe as two rounded strokes on the blueprint grid.
+  const px = p => ({ x: ox + (p.x + 0.5) * cell, y: oy + (p.y + 0.5) * cell });
+  function draw() {
+    if (cell <= 0) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    ctx.beginPath();
+    for (let i = 1; i < cols; i++) {
+      ctx.moveTo(ox + i * cell, oy);
+      ctx.lineTo(ox + i * cell, height - oy);
+    }
+    for (let i = 1; i < rows; i++) {
+      ctx.moveTo(ox, oy + i * cell);
+      ctx.lineTo(width - ox, oy + i * cell);
+    }
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "#ffffff23";
+    ctx.stroke();
+    ctx.strokeStyle = "#ffffffac";
+    ctx.strokeRect(ox, oy, cols * cell, rows * cell);
+
+    const pts = path.map(px);
+    const head = pts.at(-1);
+    if (mode === "ready") {
+      const diamond = px(target);
+      ctx.save();
+      ctx.setLineDash([cell * 0.15, cell * 0.25]);
+      ctx.lineWidth = cell * 0.05;
+      ctx.strokeStyle = "#ffffffa0";
+      ctx.beginPath();
+      ctx.moveTo(head.x + cell * 0.55, head.y);
+      ctx.lineTo(diamond.x - cell * 0.55, diamond.y);
+      ctx.stroke();
+      ctx.restore();
+    }
+    if (mode === "play" || mode === "paused") {
+      const f = acc / stepMs;
+      pts.push({ x: head.x + DIRS[dir][0] * cell * f, y: head.y + DIRS[dir][1] * cell * f });
+    }
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length - 1; i++) {
+      const p = pts[i];
+      const q = pts[i + 1];
+      ctx.arcTo(p.x, p.y, q.x, q.y, Math.min(cell * 0.45, Math.hypot(q.x - p.x, q.y - p.y)));
+    }
+    const end = pts.at(-1);
+    ctx.lineTo(end.x, end.y);
+    ctx.lineWidth = cell * 0.46;
+    ctx.strokeStyle = "#eef2ff";
+    ctx.stroke();
+    ctx.lineWidth = cell * 0.34;
+    ctx.strokeStyle = "#1532b4";
+    ctx.stroke();
+    for (const p of [pts[0], end]) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, cell * 0.32, 0, Math.PI * 2);
+      ctx.fillStyle = p !== end ? "#1532b4" : mode === "failed" ? "#ff755e" : "#ffd23f";
+      ctx.fill();
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = cell * 0.055;
+      ctx.stroke();
+    }
+    if (target) {
+      const p = px(target);
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = "#ffd23f";
+      ctx.fillRect(-cell * 0.27, -cell * 0.27, cell * 0.54, cell * 0.54);
+      ctx.restore();
+    }
+  }
+
+  // Input is scoped to the dialog. Escape and focus restoration use the
+  // browser's native modal behavior.
+  dialog.addEventListener("keydown", event => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-    if (key in KEYS) {
+    if (key === "Tab" && mode === "play") return pauseGame();
+    if (KEYS.has(key) && card.hidden) {
       event.preventDefault();
-      if (mode !== "over") steer(KEYS[key]);
-      return;
-    }
-    const onButton = document.activeElement instanceof HTMLButtonElement;
-    if ((key === " " || key === "Enter") && !onButton) {
+      if (!event.repeat) steer(KEYS.get(key));
+    } else if (key === "p" || (key === " " && event.target === board)) {
       event.preventDefault();
-      if (mode === "over") newRun();
+      if (!event.repeat) mode === "paused" ? resume() : pauseGame();
     }
   });
 
-  let swipe = null;
-  hero.addEventListener("pointerdown", (event) => {
-    if (mode === "auto" || event.target.closest("button, a")) return;
-    swipe = { x: event.clientX, y: event.clientY };
+  const directionOf = (dx, dy) => Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 0 : 2) : (dy > 0 ? 1 : 3);
+  board.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0 || !card.hidden) return;
+    board.setPointerCapture(event.pointerId);
+    swipe = { x: event.clientX, y: event.clientY, moved: false };
   });
-  hero.addEventListener("pointermove", (event) => {
-    if (!swipe || mode === "auto") return;
+  board.addEventListener("pointermove", event => {
+    if (!swipe || !event.isPrimary) return;
     const dx = event.clientX - swipe.x;
     const dy = event.clientY - swipe.y;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
-    if (Math.abs(dx) > Math.abs(dy)) steer(dx > 0 ? 0 : 2);
-    else steer(dy > 0 ? 1 : 3);
-    swipe = { x: event.clientX, y: event.clientY };
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+    steer(directionOf(dx, dy));
+    swipe = { x: event.clientX, y: event.clientY, moved: true };
   });
-  const endSwipe = () => {
+  board.addEventListener("pointerup", event => {
+    if (!swipe || !event.isPrimary) return;
+    if (!swipe.moved) {
+      const rect = board.getBoundingClientRect();
+      const head = px(path.at(-1));
+      steer(directionOf(event.clientX - rect.left - head.x, event.clientY - rect.top - head.y));
+    }
     swipe = null;
-  };
-  hero.addEventListener("pointerup", endSwipe);
-  hero.addEventListener("pointercancel", endSwipe);
-
-  playButton.addEventListener("click", startGame);
-  retryButton.addEventListener("click", () => {
+  });
+  board.addEventListener("pointercancel", () => { swipe = null; });
+  pause.addEventListener("click", pauseGame);
+  play.addEventListener("click", () => {
+    document.documentElement.dataset.playing = "";
+    dialog.showModal();
     newRun();
-    hero.focus({ preventScroll: true });
-    wake();
   });
-  hero.querySelectorAll("[data-exit]").forEach((button) => {
-    button.addEventListener("click", () => exitGame());
+  dialog.querySelectorAll("[data-exit]").forEach(button => {
+    button.addEventListener("click", () => dialog.close());
   });
-
-  // ---------- Lifecycle ----------
-
-  let sized = false;
-  new ResizeObserver(() => {
-    const rect = hero.getBoundingClientRect();
-    if (sized && Math.abs(rect.width - w) < 1 && Math.abs(rect.height - h) < 1) return;
-    sized = true;
-    refresh();
-  }).observe(hero);
-
-  new IntersectionObserver(
-    ([entry]) => {
-      visible = entry.isIntersecting;
-      if (!visible && mode !== "auto") exitGame(false);
-      if (visible) wake();
-    },
-    { threshold: 0.05 },
-  ).observe(hero);
-
-  document.addEventListener("visibilitychange", wake);
-
-  // Read-only view of the game for automated checks, in development only.
-  if (import.meta.env.DEV) {
-    window.__pipes = () => ({ mode, cols, rows, grid, game });
-  }
-
-  return { refresh };
+  dialog.addEventListener("close", () => {
+    mode = "closed";
+    cancelAnimationFrame(frame);
+    swipe = path = null;
+    delete document.documentElement.dataset.playing;
+    play.focus({ preventScroll: true });
+  });
+  window.addEventListener("blur", pauseGame);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pauseGame();
+  });
+  new ResizeObserver(refresh).observe(board);
 }

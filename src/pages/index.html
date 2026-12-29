@@ -6,7 +6,7 @@
     <title>Mohammed Ali Al-Mahhari · Platform Engineer and Game Developer</title>
     <meta
       name="description"
-      content="Mohammed Ali Al-Mahhari is a platform engineer and game developer from Bahrain. Experience, projects, CV and contact details."
+      content="Mohammed Ali Al-Mahhari is a platform engineer and game developer from Bahrain. Explore his work on AWS resilience, CI/CD, Unity and playable browser games."
     />
     <meta name="theme-color" content="#1b3fd8" />
     <meta property="og:title" content="Mohammed Ali Al-Mahhari" />
@@ -19,88 +19,71 @@
     <script type="module" src="./main.js"></script>
   </head>
   <body>
-    <a class="skip" href="#experience">Skip to the content</a>
+
+    <a class="skip" href="#engineering">Skip to engineering work</a>
 
     <header class="bar" data-bar>
-      <a class="bar__name" href="#top">Mohammed Ali Al-Mahhari</a>
-      <nav class="bar__nav" aria-label="Sections">
-        <a href="#experience">Experience</a>
-        <a href="#toolbox">Toolbox</a>
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="bar__cv" href="/Mohammed-Ali-Al-Mahhari-CV.pdf" download
-        >CV <span aria-hidden="true">&darr;</span></a
-      >
+      <div class="wrap bar__row">
+        <a class="bar__name" href="#top">
+          <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+            <path d="M4 29V11l16-9 16 9v18l-16 9Z"/>
+            <path d="M11 28V13l9 6 9-6v15"/>
+            <path d="m20 19 9-6v15" class="accent"/>
+          </svg>
+          Mohammed Ali Al-Mahhari
+        </a>
+        <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation menu">
+          <svg class="icon" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20M2 17h20"/></svg>
+        </button>
+        <nav class="bar__nav" id="nav" aria-label="Main navigation">
+          <a href="#engineering">Engineering</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Games</a>
+          <a href="#toolbox">Toolbox</a>
+          <a href="#about">About</a>
+          <a class="contact-link" href="#contact">
+            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" class="icon">
+              <rect x="2" y="5" width="20" height="14" rx="1"/><path d="m3 6 9 7 9-7"/>
+            </svg>
+            Contact
+          </a>
+        </nav>
+      </div>
     </header>
 
     <main id="top">
-      <!-- Sheet 1: the hero. Pipes draw themselves around the text. -->
-      <section class="hero" data-zone="blue" data-hero>
+      <section class="hero blueprint" data-zone="blue" data-hero>
         <canvas class="hero__canvas" data-canvas aria-hidden="true"></canvas>
-
-        <div class="hero__content" data-hero-content>
-          <p class="hero__kicker">
-            <span data-block>Mohammed Ali Al-Mahhari, Bahrain</span>
-          </p>
-          <h1 class="hero__title">
-            <span class="hero__main"
-              ><span data-block="title">Platform engineer</span></span
-            >
-            <span class="hero__side"
-              ><span data-block="title">&amp; game developer</span></span
-            >
-          </h1>
-          <div class="hero__row">
-            <div class="hero__intro" data-block>
-              <p class="hero__lede">
-                I work on the CI/CD pipelines and delivery standards behind Gulf
-                Air Group's software. Before that I led Unity game projects for
-                international clients, and I still make games of my own.
-              </p>
-              <p class="hero__actions">
-                <a class="btn btn--solid" href="#experience">See my experience</a>
-                <a
-                  class="btn"
-                  href="/Mohammed-Ali-Al-Mahhari-CV.pdf"
-                  download
-                  >Download CV</a
-                >
-              </p>
-            </div>
-            <div class="hero__play" data-block>
-              <button class="playbtn" type="button" data-play>
-                <span class="playbtn__icon" aria-hidden="true"></span>
-                Play the pipes
-              </button>
-              <p class="hero__hint">
-                The drawing is a game. Six stages, four commits each.
-              </p>
+        <div class="wrap hero__content" data-hero-content>
+          <div class="hero__intro">
+            <p class="location">
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" class="icon">
+                <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              Based in Bahrain
+            </p>
+            <h1>Platform<br/> Engineer <span>&amp; Game Developer</span></h1>
+            <p class="hero__lede">
+              I build CI/CD pipelines and resilient AWS infrastructure at
+              <strong>Gulf Air Group</strong>. I also design games and build tools for game developers.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--solid" href="#engineering">Explore my work</a>
+              <a class="btn" href="/Mohammed-Ali-Al-Mahhari-CV.pdf" download>
+                <svg viewBox="0 0 24 24" width="19" height="19" class="icon" aria-hidden="true">
+                  <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/>
+                </svg>
+                Download CV
+              </a>
             </div>
           </div>
-          <dl class="titleblock" data-block>
-            <div>
-              <dt>Now</dt>
-              <dd>Platform Engineer, Gulf Air Group</dd>
-            </div>
-            <div>
-              <dt>Before</dt>
-              <dd>Unity developer and project lead</dd>
-            </div>
-            <div>
-              <dt>Certified</dt>
-              <dd>CKAD, Dec 2024</dd>
-            </div>
-            <div>
-              <dt>Degree</dt>
-              <dd>IT (Programming), Bahrain Polytechnic</dd>
-            </div>
-            <div class="titleblock__sheet">
-              <dt>Sheet</dt>
-              <dd>1 of 6</dd>
-            </div>
-          </dl>
+          <div class="machine">
+            <img fetchpriority="high" src="/platform.svg" width="640" height="550" alt="Blueprint of a game controller connected to a stack of servers by yellow pipes"/>
+            <button type="button" class="playbtn" data-play aria-haspopup="dialog">
+              <svg width="15" height="17" viewBox="0 0 15 17" fill="currentColor" aria-hidden="true"><path d="M1 1L14 8.5 1 16Z"/></svg>
+              Play the pipes
+            </button>
+          </div>
         </div>
 
         <!-- Shown only while the game is running. -->
@@ -132,481 +115,415 @@
         </div>
       </section>
 
-      <!-- Sheet 2: experience, drawn as a pipeline that fills on scroll -->
+
+      <section class="sheet" id="engineering" data-zone="paper">
+        <div class="wrap">
+          <header class="sheet__head">
+            <h2>Engineering work</h2>
+            <p>Gulf Air Group <span class="slash">/</span> Oct 2025 – Present</p>
+          </header>
+          <div class="cases">
+            <article class="case">
+              <svg width="48" height="48" viewBox="0 0 48 48" class="icon" aria-hidden="true"><path d="M28 36H13A10 10 0 0 1 11 16a14 14 0 0 1 27 3"/><path d="M35 21q4 3 10 4v8q0 8-10 13-10-5-10-13v-8q6-1 10-4Z" fill="var(--signal)"/><path d="m30 33 4 4 6-7"/></svg>
+              <h3>AWS resilience</h3>
+              <p>I moved infrastructure between AWS regions to help prevent a service outage.</p>
+              <button class="case__open" data-open="resilience" aria-haspopup="dialog" aria-label="View case study on AWS resilience">View case study</button>
+              <dialog id="resilience" class="study" aria-labelledby="resilience-title">
+                <header>
+                  <p>Gulf Air Group</p>
+                  <button type="button" data-close>Close</button>
+                </header>
+                <div class="study__body">
+                  <h3 id="resilience-title">AWS resilience</h3>
+                  <p>During a crisis, I moved service infrastructure from one AWS region to another. The migration helped Gulf Air Group avoid an outage.</p>
+                  <h4>How a regional move works</h4>
+                  <p class="study__note">Select a step in this illustrative example.</p>
+                  <div class="flow blueprint" role="group" aria-label="How a regional move works">
+                    <button type="button" aria-pressed="true" aria-controls="resilience-0"><b>Source</b><span>Region A</span></button>
+                    <button type="button" aria-pressed="false" aria-controls="resilience-1"><b>Destination</b><span>Region B</span></button>
+                    <button type="button" aria-pressed="false" aria-controls="resilience-2"><b>Cutover</b><span>Service traffic</span></button>
+                  </div>
+                  <div aria-live="polite">
+                    <p id="resilience-0">Start with the services in the original region. What do they rely on? A service that moves without its data or dependencies can still go offline.</p>
+                    <p id="resilience-1" hidden>Prepare the destination and check that it can serve the same requests. A second region only helps if the application can actually run there.</p>
+                    <p id="resilience-2" hidden>Direct traffic to the destination and watch the responses. The test of a successful move is whether customers can still use the service.</p>
+                  </div>
+                </div>
+              </dialog>
+            </article>
+            <article class="case">
+              <svg width="48" height="48" viewBox="0 0 48 48" class="icon" aria-hidden="true"><path d="M11 13v23M12 27c0-9 25 0 25-14"/><circle cx="11" cy="9" r="6"/><circle cx="11" cy="39" r="6"/><circle cx="37" cy="9" r="6" fill="var(--signal)"/><path d="M26 37h17m-5-5 5 5-5 5"/></svg>
+              <h3>CI/CD standards</h3>
+              <p>I introduced delivery pipelines across internal and external projects and set branching standards for each project.</p>
+              <button class="case__open" data-open="delivery" aria-haspopup="dialog" aria-label="View case study on CI/CD standards">View case study</button>
+              <dialog id="delivery" class="study" aria-labelledby="delivery-title">
+                <header>
+                  <p>Gulf Air Group</p>
+                  <button type="button" data-close>Close</button>
+                </header>
+                <div class="study__body">
+                  <h3 id="delivery-title">CI/CD standards</h3>
+                  <p>I introduced CI/CD pipelines for internal and external projects using tools including GitHub and Octopus Deploy. I set branching standards such as Gitflow and GitLab Flow based on each project’s size, complexity and release requirements.</p>
+                  <h4>From a change to a release</h4>
+                  <p class="study__note">Select a step in this illustrative example.</p>
+                  <div class="flow blueprint" role="group" aria-label="From a change to a release">
+                    <button type="button" aria-pressed="true" aria-controls="delivery-0"><b>Source</b><span>GitHub</span></button>
+                    <button type="button" aria-pressed="false" aria-controls="delivery-1"><b>Integration</b><span>CI/CD pipeline</span></button>
+                    <button type="button" aria-pressed="false" aria-controls="delivery-2"><b>Delivery</b><span>Octopus Deploy</span></button>
+                  </div>
+                  <div aria-live="polite">
+                    <p id="delivery-0">Branching conventions tell developers where changes belong. A team preparing a scheduled release may use a release branch while feature work continues.</p>
+                    <p id="delivery-1" hidden>A pipeline can build and test each proposed change before it reaches a shared environment. A failed check gives the team a point to investigate.</p>
+                    <p id="delivery-2" hidden>A deployment tool takes a versioned build through the release process. Promoting the same build between environments keeps the tested version identifiable.</p>
+                  </div>
+                </div>
+              </dialog>
+            </article>
+            <article class="case">
+              <svg width="48" height="48" viewBox="0 0 48 48" class="icon" aria-hidden="true"><rect x="3" y="5" width="35" height="27" rx="2"/><path d="M3 13h35M8 9h1m4 0h1"/><rect x="17" y="20" width="28" height="22" rx="2" fill="var(--paper)"/><path d="M17 27h28M22 23.5h1"/><path d="M24 34h14" stroke-width="5" stroke="var(--signal)"/><path d="M24 34h14m-4-4 4 4-4 4"/></svg>
+              <h3>Website migration</h3>
+              <p>I migrated the full architecture behind Gulf Air’s public website.</p>
+              <button class="case__open" data-open="migration" aria-haspopup="dialog" aria-label="View case study on Website migration">View case study</button>
+              <dialog id="migration" class="study" aria-labelledby="migration-title">
+                <header>
+                  <p>Gulf Air Group</p>
+                  <button type="button" data-close>Close</button>
+                </header>
+                <div class="study__body">
+                  <h3 id="migration-title">Website migration</h3>
+                  <p>I migrated the architecture behind Gulf Air’s public website. One way to understand that work is to follow a single request. How can the platform change while a visitor’s bookmark stays the same?</p>
+                  <h4>How a website changes platforms</h4>
+                  <p class="study__note">Select a step in this illustrative example.</p>
+                  <div class="flow blueprint" role="group" aria-label="How a website changes platforms">
+                    <button type="button" aria-pressed="true" aria-controls="migration-0"><b>Before</b><span>Existing site</span></button>
+                    <button type="button" aria-pressed="false" aria-controls="migration-1"><b>Test</b><span>New platform</span></button>
+                    <button type="button" aria-pressed="false" aria-controls="migration-2"><b>Switch</b><span>Public traffic</span></button>
+                  </div>
+                  <div aria-live="polite">
+                    <p id="migration-0">A visitor opens a familiar URL. The existing platform serves the page. A migration plan needs to account for the links people already have, including bookmarks and deep links.</p>
+                    <p id="migration-1" hidden>Send a test request to the replacement platform. Compare its response with the original page, including redirects, images and form behavior.</p>
+                    <p id="migration-2" hidden>Keep the public address and switch which platform answers requests. If visitors start seeing errors, one recovery option is to switch traffic back to the previous platform.</p>
+                  </div>
+                </div>
+              </dialog>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section class="sheet" id="experience" data-zone="paper">
-        <header class="sheet__head">
-          <p class="sheet__no">Sheet 2 of 6</p>
-          <h2 class="sheet__title">Experience</h2>
-          <p class="sheet__note">
-            My work so far, as one pipeline. The six stages are the ones in the
-            game above.
-          </p>
-        </header>
-
-        <ol class="pipeline" data-pipeline>
-          <li class="stage is-built" data-stage>
-            <p class="stage__meta">
-              <span class="stage__name">01 source</span>
-              <span class="stage__when">2017 &ndash; 2022</span>
-            </p>
-            <span class="stage__node" aria-hidden="true"></span>
-            <div class="stage__body">
-              <h3>Bahrain Polytechnic</h3>
-              <p class="stage__role">Bachelor's degree, IT (Programming)</p>
-            </div>
-          </li>
-          <li class="stage is-built" data-stage>
-            <p class="stage__meta">
-              <span class="stage__name">02 prototype</span>
-              <span class="stage__when">Aug 2021</span>
-            </p>
-            <span class="stage__node" aria-hidden="true"></span>
-            <div class="stage__body">
-              <h3>E3Gamez.com</h3>
-              <p class="stage__role">Freelance web developer</p>
-              <ul>
-                <li>Online shop for a PC components store in Bahrain</li>
-                <li>
-                  Custom integration with a parcel delivery service for orders
-                  in Bahrain
-                </li>
-              </ul>
-            </div>
-          </li>
-          <li class="stage is-built" data-stage>
-            <p class="stage__meta">
-              <span class="stage__name">03 validate</span>
-              <span class="stage__when">Mar &ndash; Jun 2022</span>
-            </p>
-            <span class="stage__node" aria-hidden="true"></span>
-            <div class="stage__body">
-              <h3>Arab Insurance Group</h3>
-              <p class="stage__role">Intern, ARIMA insurance software</p>
-              <ul>
-                <li>
-                  Learned the insurance business to help add new functionality
-                  to ARIMA
-                </li>
-                <li>Angular, Microsoft SQL Server and ASP.NET</li>
-              </ul>
-            </div>
-          </li>
-          <li class="stage is-built" data-stage>
-            <p class="stage__meta">
-              <span class="stage__name">04 build</span>
-              <span class="stage__when">Aug 2022 &ndash; Oct 2023</span>
-            </p>
-            <span class="stage__node" aria-hidden="true"></span>
-            <div class="stage__body">
-              <h3>Golden Eagle Technologies</h3>
-              <p class="stage__role">Project lead and Unity developer</p>
-              <ul>
-                <li>Led Unity game projects for multinational clients</li>
-                <li>
-                  WebGL Voice &amp; Text Chat on the Unity Asset Store, with
-                  Socket.IO and Express.js
-                </li>
-              </ul>
-            </div>
-          </li>
-          <li class="stage is-built" data-stage>
-            <p class="stage__meta">
-              <span class="stage__name">05 integrate</span>
-              <span class="stage__when">Nov 2023 &ndash; Oct 2025</span>
-            </p>
-            <span class="stage__node" aria-hidden="true"></span>
-            <div class="stage__body">
-              <h3>Mazad</h3>
-              <p class="stage__role">Officer Software Engineer</p>
-              <ul>
-                <li>
-                  Ran, fixed and updated the company's mobile app and website
-                </li>
-                <li>
-                  Backend and infrastructure work to keep the application fast
-                  under load
-                </li>
-              </ul>
-            </div>
-          </li>
-          <li class="stage stage--running is-built" data-stage>
-            <p class="stage__meta">
-              <span class="stage__name">06 deploy</span>
-              <span class="stage__when">Since Oct 2025</span>
-            </p>
-            <span class="stage__node" aria-hidden="true"></span>
-            <div class="stage__body">
-              <h3>Gulf Air Group</h3>
-              <p class="stage__role">Platform Engineer</p>
-              <ul>
-                <li>
-                  Introduced many of the standards we use for CI/CD, on
-                  established, widely used platforms
-                </li>
-                <li>Migrated major websites</li>
-                <li>
-                  Set branching standards such as Gitflow and GitLab flow,
-                  chosen per project
-                </li>
-                <li>
-                  Delivered a major AWS resilience project that avoided an
-                  outage before it happened
-                </li>
-              </ul>
-            </div>
-          </li>
-        </ol>
+        <div class="wrap">
+          <header class="sheet__head">
+            <h2>Experience</h2>
+            <p>From game development to platform engineering</p>
+          </header>
+          <ol class="pipeline" data-pipeline>
+            <li class="stage is-built stage--running" data-stage>
+              <p class="stage__meta">
+                <span class="stage__name">06 / Deploy</span>
+                <span class="stage__when">Oct 2025 – Present</span>
+              </p>
+              <span class="stage__node" aria-hidden="true"></span>
+              <div class="stage__body">
+                <h3>Gulf Air Group</h3>
+                <p class="stage__role">Platform Engineer</p>
+                <p>I set delivery and Git branching standards, migrated the Gulf Air website architecture and moved AWS infrastructure between regions.</p>
+              </div>
+            </li>
+            <li class="stage is-built" data-stage>
+              <p class="stage__meta">
+                <span class="stage__name">05 / Integrate</span>
+                <span class="stage__when">Nov 2023 – Oct 2025</span>
+              </p>
+              <span class="stage__node" aria-hidden="true"></span>
+              <div class="stage__body">
+                <h3>Mazad</h3>
+                <p class="stage__role">Officer Software Engineer</p>
+                <p>I maintained the mobile app and auction website, working on the backend and infrastructure to keep them responsive under load.</p>
+              </div>
+            </li>
+            <li class="stage is-built" data-stage>
+              <p class="stage__meta">
+                <span class="stage__name">04 / Build</span>
+                <span class="stage__when">Aug 2022 – Oct 2023</span>
+              </p>
+              <span class="stage__node" aria-hidden="true"></span>
+              <div class="stage__body">
+                <h3>Golden Eagle Technologies</h3>
+                <p class="stage__role">Project lead and Unity developer</p>
+                <p>I led Unity projects for international clients, coded gameplay in C# and built a voice and text chat asset for WebGL.</p>
+              </div>
+            </li>
+            <li class="stage is-built" data-stage>
+              <p class="stage__meta">
+                <span class="stage__name">03 / Validate</span>
+                <span class="stage__when">Mar – Jun 2022</span>
+              </p>
+              <span class="stage__node" aria-hidden="true"></span>
+              <div class="stage__body">
+                <h3>Arab Insurance Group</h3>
+                <p class="stage__role">Software engineering intern</p>
+                <p>I helped add features to ARIMA insurance software using Angular, SQL Server and ASP.NET.</p>
+              </div>
+            </li>
+            <li class="stage is-built" data-stage>
+              <p class="stage__meta">
+                <span class="stage__name">02 / Prototype</span>
+                <span class="stage__when">Aug 2021</span>
+              </p>
+              <span class="stage__node" aria-hidden="true"></span>
+              <div class="stage__body">
+                <h3>E3Gamez.com</h3>
+                <p class="stage__role">Freelance web developer</p>
+                <p>I built an online store for PC parts in Bahrain and integrated a local delivery service through its parcel API.</p>
+              </div>
+            </li>
+            <li class="stage is-built" data-stage>
+              <p class="stage__meta">
+                <span class="stage__name">01 / Source</span>
+                <span class="stage__when">2017 – 2022</span>
+              </p>
+              <span class="stage__node" aria-hidden="true"></span>
+              <div class="stage__body">
+                <h3>Bahrain Polytechnic</h3>
+                <p class="stage__role">Bachelor’s degree in IT, Programming</p>
+              </div>
+            </li>
+          </ol>
+        </div>
       </section>
 
-      <!-- Sheet 3: toolbox, laid out as a drawing's parts list -->
+      <section class="sheet" id="projects" data-zone="navy">
+        <div class="wrap">
+          <header class="sheet__head">
+            <h2>Games &amp; tools</h2>
+            <p>Personal projects and professional work</p>
+          </header>
+          <p class="credits">I designed and directed Aethra, Iron Ruckus and Crawler. Claude Code wrote the code under my direction. I built the Unity chat asset myself at Golden Eagle Technologies, which owns and publishes it.</p>
+          <div class="gallery">
+            <article class="job">
+              <div class="job__text">
+                <p class="job__tag">Browser · 2D fighting game</p>
+                <h3 class="job__title">Aethra: Convergence</h3>
+                <p>
+                  A pixel-art fighting game with seven fighters and eight stages.
+                  It has Arcade, Story and Versus modes, and online play with
+                  rollback netcode. Every sprite, stage and piece of music is
+                  generated from code.
+                </p>
+                <ul class="spec">
+                  <li>TypeScript</li>
+                  <li>PixiJS</li>
+                  <li>Rollback netcode</li>
+                </ul>
+                <p>
+                  <a
+                    class="link"
+                    href="https://riftbound.mahhari.com"
+                    target="_blank"
+                    rel="noopener"
+                    >Play in the browser</a
+                  >
+                </p>
+              </div>
+              <figure class="fig">
+                <button type="button" class="fig__frame" aria-haspopup="dialog">
+                  <img
+                    src="/Images/projects/aethra-convergence.jpg"
+                    alt="Title screen of Aethra: Convergence, with two pixel-art fighters crossing swords in front of a shrine at dusk"
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                  />
+                </button>
+              </figure>
+            </article>
+
+            <article class="job">
+              <div class="job__text">
+                <p class="job__tag">Browser · Run-and-gun shooter</p>
+                <h3 class="job__title">IRON RUCKUS</h3>
+                <p>
+                  An arcade shooter with six missions, eight weapons, three
+                  vehicles, a boss per mission and drop-in two-player co-op. All
+                  the pixel art and audio are generated in code, with no image or
+                  audio files.
+                </p>
+                <ul class="spec">
+                  <li>TypeScript</li>
+                  <li>Procedural pixel art</li>
+                  <li>Synthesized audio</li>
+                </ul>
+                <p>
+                  <a
+                    class="link"
+                    href="https://github.com/mohammedalijaafar1999/NotMetalSlug"
+                    target="_blank"
+                    rel="noopener"
+                    >Source on GitHub</a
+                  >
+                </p>
+              </div>
+              <figure class="fig">
+                <button type="button" class="fig__frame" aria-haspopup="dialog">
+                  <img
+                    src="/Images/projects/iron-ruckus.jpg"
+                    alt="IRON RUCKUS gameplay: a pixel-art soldier firing a machine gun on a tropical beach"
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                  />
+                </button>
+              </figure>
+            </article>
+
+            <article class="job">
+              <div class="job__text">
+                <p class="job__tag">Desktop and Android · Prototype</p>
+                <h3 class="job__title">Crawler</h3>
+                <p>
+                  A cozy driving prototype made in Godot 4. You live in a tracked
+                  crawler that pulls a train of carts, and drive it across a large
+                  landscape to deliver cargo. It has three candidate worlds built
+                  on the same mechanics.
+                </p>
+                <ul class="spec">
+                  <li>Godot 4</li>
+                  <li>GDScript</li>
+                </ul>
+              </div>
+              <figure class="fig">
+                <button type="button" class="fig__frame" aria-haspopup="dialog">
+                  <img
+                    src="/Images/projects/crawler.jpg"
+                    alt="Crawler gameplay: a tracked vehicle pulling a train of carts along a trail through low-poly orange canyons"
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                  />
+                </button>
+              </figure>
+            </article>
+
+
+            <article class="job">
+              <div class="job__text">
+                <p class="job__tag">Unity Asset Store · 2023</p>
+                <h3 class="job__title">WebGL Voice &amp; Text Chat</h3>
+                <p class="job__role">Sole developer</p>
+                <p>
+                  A Unity asset that bridges WebGL games and the browser, giving
+                  them voice chat, rooms, muting and text chat. Built with
+                  Socket.IO and Express.js.
+                </p>
+                <ul class="spec">
+                  <li>Unity WebGL</li>
+                  <li>C#</li>
+                  <li>Socket.IO</li>
+                  <li>Express.js</li>
+                </ul>
+                <p>
+                  <a
+                    class="link"
+                    href="https://assetstore.unity.com/packages/tools/audio/webgl-voice-text-chat-242555"
+                    target="_blank"
+                    rel="noopener"
+                    >View on the Unity Asset Store</a
+                  >
+                </p>
+              </div>
+              <figure class="fig fig--drawing">
+                <button type="button" class="fig__frame" aria-haspopup="dialog">
+                  <img
+                    src="/Images/projects/webgl-chat.svg"
+                    alt="Two browsers running a Unity WebGL game, each connected to one Socket.IO and Express.js server that carries voice and text"
+                    width="640"
+                    height="360"
+                    loading="lazy"
+                  />
+                </button>
+              </figure>
+            </article>
+          </div>
+          <dialog class="viewer" aria-label="Project preview">
+            <header>
+              <h3></h3>
+              <button type="button" data-close>Close</button>
+            </header>
+            <div class="viewer__media"></div>
+          </dialog>
+        </div>
+      </section>
+
       <section class="sheet" id="toolbox" data-zone="paper">
-        <header class="sheet__head">
-          <p class="sheet__no">Sheet 3 of 6</p>
-          <h2 class="sheet__title">Toolbox</h2>
-        </header>
-
-        <table class="parts">
-          <caption class="visually-hidden">
-            Tools and certificates
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">No.</th>
-              <th scope="col">Area</th>
-              <th scope="col">Parts</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <th scope="row">Cloud and delivery</th>
-              <td>
-                AWS, Azure, Kubernetes, Docker, GitHub, GitLab, Octopus Deploy
-              </td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <th scope="row">Practice</th>
-              <td>Git, CI/CD, agile delivery, project leadership</td>
-            </tr>
-            <tr>
-              <td>3</td>
-              <th scope="row">Full-stack</th>
-              <td>
-                Node.js and Express, Socket.IO, Django, Laravel, ASP.NET
-              </td>
-            </tr>
-            <tr>
-              <td>4</td>
-              <th scope="row">Game development</th>
-              <td>Unity, C#, Blender, Unity WebGL</td>
-            </tr>
-            <tr>
-              <td>5</td>
-              <th scope="row">Certificates</th>
-              <td>
-                CKAD, Dec 2024. AWS SAA and Terraform Associate, both in
-                progress.
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <!-- Sheet 4: projects. Personal games first, the Asset Store tool last. -->
-      <section class="sheet" id="projects" data-zone="paper">
-        <header class="sheet__head">
-          <p class="sheet__no">Sheet 4 of 6</p>
-          <h2 class="sheet__title">Projects</h2>
-        </header>
-        <div class="group">
-          <h3 class="group__title">Personal projects</h3>
-          <p class="group__note">
-            I designed and directed these games. The code was written by AI
-            coding agents (Claude Code) working to my direction, and none of
-            them is a Unity project.
-          </p>
-        </div>
-
-        <article class="job">
-          <div class="job__text">
-            <p class="job__tag">Browser · 2D fighting game</p>
-            <h3 class="job__title">Aethra: Convergence</h3>
-            <p>
-              A pixel-art fighting game with seven fighters and eight stages.
-              It has Arcade, Story and Versus modes, and online play with
-              rollback netcode. Every sprite, stage and piece of music is
-              generated from code.
-            </p>
-            <ul class="spec">
-              <li>TypeScript</li>
-              <li>PixiJS</li>
-              <li>Rollback netcode</li>
-            </ul>
-            <p>
-              <a
-                class="link"
-                href="https://riftbound.mahhari.com"
-                target="_blank"
-                rel="noopener"
-                >Play in the browser</a
-              >
-            </p>
-          </div>
-          <figure class="fig">
-            <a
-              class="fig__frame"
-              href="https://riftbound.mahhari.com"
-              target="_blank"
-              rel="noopener"
-              tabindex="-1"
-            >
-              <img
-                src="/Images/projects/aethra-convergence.jpg"
-                alt="Title screen of Aethra: Convergence, with two pixel-art fighters crossing swords in front of a shrine at dusk"
-                width="1280"
-                height="720"
-                loading="lazy"
-              />
-            </a>
-            <figcaption>Fig. 1 · Title screen</figcaption>
-          </figure>
-        </article>
-
-        <article class="job">
-          <div class="job__text">
-            <p class="job__tag">Browser · Run-and-gun shooter</p>
-            <h3 class="job__title">IRON RUCKUS</h3>
-            <p>
-              An arcade shooter with six missions, eight weapons, three
-              vehicles, a boss per mission and drop-in two-player co-op. All
-              the pixel art and audio are generated in code, with no image or
-              audio files.
-            </p>
-            <ul class="spec">
-              <li>TypeScript</li>
-              <li>Procedural pixel art</li>
-              <li>Synthesized audio</li>
-            </ul>
-            <p>
-              <a
-                class="link"
-                href="https://github.com/mohammedalijaafar1999/NotMetalSlug"
-                target="_blank"
-                rel="noopener"
-                >Source on GitHub</a
-              >
-            </p>
-          </div>
-          <figure class="fig">
-            <a
-              class="fig__frame"
-              href="https://github.com/mohammedalijaafar1999/NotMetalSlug"
-              target="_blank"
-              rel="noopener"
-              tabindex="-1"
-            >
-              <img
-                src="/Images/projects/iron-ruckus.jpg"
-                alt="IRON RUCKUS gameplay: a pixel-art soldier firing a machine gun on a tropical beach"
-                width="1280"
-                height="720"
-                loading="lazy"
-              />
-            </a>
-            <figcaption>Fig. 2 · Gameplay</figcaption>
-          </figure>
-        </article>
-
-        <article class="job">
-          <div class="job__text">
-            <p class="job__tag">Desktop and Android · Prototype</p>
-            <h3 class="job__title">Crawler</h3>
-            <p>
-              A cozy driving prototype made in Godot 4. You live in a tracked
-              crawler that pulls a train of carts, and drive it across a large
-              landscape to deliver cargo. It has three candidate worlds built
-              on the same mechanics.
-            </p>
-            <ul class="spec">
-              <li>Godot 4</li>
-              <li>GDScript</li>
-            </ul>
-          </div>
-          <figure class="fig">
-            <div class="fig__frame">
-              <img
-                src="/Images/projects/crawler.jpg"
-                alt="Crawler gameplay: a tracked vehicle pulling a train of carts along a trail through low-poly orange canyons"
-                width="1280"
-                height="720"
-                loading="lazy"
-              />
+        <div class="wrap">
+          <header class="sheet__head">
+            <h2>Toolbox</h2>
+            <p>Select a stage to see the tools I use</p>
+          </header>
+          <div class="stack">
+            <div class="stack__rail" aria-label="Development stages" role="group">
+              <button type="button" aria-controls="stack-0" aria-pressed="false">Build</button>
+              <button type="button" aria-controls="stack-1" aria-pressed="false">Connect</button>
+              <button type="button" aria-controls="stack-2" aria-pressed="false">Integrate</button>
+              <button type="button" aria-controls="stack-3" aria-pressed="true">Deploy</button>
             </div>
-            <figcaption>Fig. 3 · Gameplay</figcaption>
-          </figure>
-        </article>
-
-        <div class="group">
-          <h3 class="group__title">Built at work</h3>
-          <p class="group__note">
-            I built this while I worked at Golden Eagle Technologies, which
-            owns and publishes it. I was the only developer on it.
-          </p>
-        </div>
-
-        <article class="job">
-          <div class="job__text">
-            <p class="job__tag">Unity Asset Store · 2023</p>
-            <h3 class="job__title">WebGL Voice &amp; Text Chat</h3>
-            <p class="job__role">Lead developer</p>
-            <p>
-              A Unity asset that bridges WebGL games and the browser, giving
-              them voice chat, rooms, muting and text chat. Built with
-              Socket.IO and Express.js.
-            </p>
-            <ul class="spec">
-              <li>Unity WebGL</li>
-              <li>C#</li>
-              <li>Socket.IO</li>
-              <li>Express.js</li>
-            </ul>
-            <p>
-              <a
-                class="link"
-                href="https://assetstore.unity.com/packages/tools/audio/webgl-voice-text-chat-242555"
-                target="_blank"
-                rel="noopener"
-                >View on the Unity Asset Store</a
-              >
-            </p>
+            <div class="stack__panels" aria-live="polite">
+              <div id="stack-0" hidden>
+                <h3>Apps & games</h3>
+                <p>I use Unity and C# for gameplay, Blender for 3D assets, and Unity WebGL to bring games to the browser.</p>
+                <p class="tools">Unity · C# · Blender · Unity WebGL</p>
+              </div>
+              <div id="stack-1" hidden>
+                <h3>Backend services</h3>
+                <p>I build web applications and connect browser clients to real-time services, including multiplayer chat.</p>
+                <p class="tools">Node.js · Express · Socket.IO · Django · Laravel · ASP.NET</p>
+              </div>
+              <div id="stack-2" hidden>
+                <h3>Version control & delivery</h3>
+                <p>I work with teams to choose a branching strategy, plan releases and automate deployments.</p>
+                <p class="tools">Git · GitHub · GitLab · CI/CD · Octopus Deploy</p>
+              </div>
+              <div id="stack-3">
+                <h3>Cloud & containers</h3>
+                <p>I work with cloud infrastructure and package workloads in containers. My platform work includes moving services between AWS regions.</p>
+                <p class="tools">AWS · Azure · Docker · Kubernetes</p>
+              </div>
+            </div>
           </div>
-          <figure class="fig fig--drawing">
-            <a
-              class="fig__frame"
-              href="https://assetstore.unity.com/packages/tools/audio/webgl-voice-text-chat-242555"
-              target="_blank"
-              rel="noopener"
-              aria-label="WebGL Voice and Text Chat on the Unity Asset Store"
-            >
-              <svg
-                viewBox="0 0 640 360"
-                role="img"
-                aria-label="Diagram: two browsers running a Unity WebGL game, each connected to one Socket.IO and Express.js server that carries voice and text"
-              >
-                <g class="dwg-pipe">
-                  <path d="M138 176 V262 Q138 284 160 284 H190" />
-                  <path d="M502 176 V262 Q502 284 480 284 H450" />
-                </g>
-                <g class="dwg-pipe-core">
-                  <path d="M138 176 V262 Q138 284 160 284 H190" />
-                  <path d="M502 176 V262 Q502 284 480 284 H450" />
-                </g>
-                <g class="dwg-box">
-                  <rect x="28" y="36" width="220" height="140" rx="6" />
-                  <path d="M28 66 H248" />
-                  <rect x="392" y="36" width="220" height="140" rx="6" />
-                  <path d="M392 66 H612" />
-                  <rect x="190" y="240" width="260" height="88" rx="6" />
-                </g>
-                <g class="dwg-dot">
-                  <circle cx="45" cy="51" r="4.5" />
-                  <circle cx="61" cy="51" r="4.5" />
-                  <circle cx="409" cy="51" r="4.5" />
-                  <circle cx="425" cy="51" r="4.5" />
-                </g>
-                <g class="dwg-text">
-                  <text x="138" y="118" text-anchor="middle">Browser</text>
-                  <text x="138" y="144" text-anchor="middle" class="dim">
-                    Unity WebGL game
-                  </text>
-                  <text x="502" y="118" text-anchor="middle">Browser</text>
-                  <text x="502" y="144" text-anchor="middle" class="dim">
-                    Unity WebGL game
-                  </text>
-                  <text x="320" y="280" text-anchor="middle">Chat server</text>
-                  <text x="320" y="306" text-anchor="middle" class="dim">
-                    Socket.IO + Express.js
-                  </text>
-                  <text x="160" y="226" class="dim">voice</text>
-                  <text x="480" y="226" text-anchor="end" class="dim">text</text>
-                </g>
-              </svg>
-            </a>
-            <figcaption>Fig. 4 · How the asset connects players</figcaption>
-          </figure>
-        </article>
+          <p class="certs"><strong>CKAD</strong> · Earned December 2024 <span>In progress</span> AWS Solutions Architect Associate and Terraform Associate</p>
+        </div>
       </section>
 
-      <!-- Sheet 5: about -->
       <section class="sheet" id="about" data-zone="paper">
-        <header class="sheet__head">
-          <p class="sheet__no">Sheet 5 of 6</p>
-          <h2 class="sheet__title">About</h2>
-        </header>
-
-        <div class="about">
-          <p class="about__lead">
-            I build the pipelines that ship software. I also make games, and I
-            like teaching.
-          </p>
-          <div class="about__text">
-            <p>
-              I graduated from Bahrain Polytechnic in 2022 with a bachelor's
-              degree in IT (Programming) and went straight into games, leading
-              Unity projects for international clients and programming their
-              mechanics in C#.
-            </p>
-            <p>
-              Today I am a platform engineer at Gulf Air Group, where I work on
-              CI/CD pipelines, Git branching standards and agile delivery.
-            </p>
-            <p>
-              In my own time I still design games. The personal projects above
-              are the latest.
-            </p>
+        <div class="wrap about">
+          <h2>About me</h2>
+          <div>
+            <p class="about__lead">I started out writing game mechanics in C#. Today I work on what happens after a developer pushes code.</p>
+            <p>I’m Mohammed, a platform engineer in Bahrain. I love teaching, especially when I can turn an abstract idea into something you can try.</p>
+            <p>In the game on this page, every four commits take you through another stage of my career. Hit a wall and you’ll get to try a rollback.</p>
+            <button class="link" data-play-again aria-haspopup="dialog">Play the pipes</button>
           </div>
         </div>
       </section>
 
-      <!-- Sheet 6: contact -->
-      <section class="contact" id="contact" data-zone="blue">
-        <header class="sheet__head">
-          <p class="sheet__no">Sheet 6 of 6</p>
-          <h2 class="sheet__title">Contact</h2>
-        </header>
-        <p class="contact__mail">
-          <a href="mailto:mohammedalijaafar1999@gmail.com"
-            >mohammedalijaafar1999<wbr />@gmail.com</a
-          >
-        </p>
-        <ul class="contact__links">
-          <li>
-            <a
-              href="https://github.com/mohammedalijaafar1999"
-              target="_blank"
-              rel="noopener"
-              >GitHub</a
-            >
-          </li>
-          <li>
-            <a
-              href="https://www.linkedin.com/in/mohammed-ali-jaafar-a88745203/"
-              target="_blank"
-              rel="noopener"
-              >LinkedIn</a
-            >
-          </li>
-          <li>
-            <a href="/Mohammed-Ali-Al-Mahhari-CV.pdf" download
-              >Download CV (PDF)</a
-            >
-          </li>
-        </ul>
-        <footer class="colophon">
-          <p>&copy; 2026 Mohammed Ali Al-Mahhari</p>
-          <p><a href="#top">Back to sheet 1</a></p>
-        </footer>
+      <section class="contact blueprint" id="contact" data-zone="blue">
+        <div class="wrap">
+          <h2>Get in touch</h2>
+          <div class="mail">
+            <a href="mailto:mohammedalijaafar1999@gmail.com">mohammedalijaafar1999@gmail.com</a>
+            <button type="button" data-copy aria-live="polite">Copy email</button>
+          </div>
+          <ul class="contact__links">
+            <li><a href="https://github.com/mohammedalijaafar1999" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/mohammed-ali-jaafar-a88745203/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="/Mohammed-Ali-Al-Mahhari-CV.pdf" download>Download CV (PDF)</a></li>
+          </ul>
+          <footer class="colophon">
+            <p>&copy; 2026 Mohammed Ali Al-Mahhari</p>
+            <a href="#top">Back to top</a>
+          </footer>
+        </div>
       </section>
     </main>
   </body>
